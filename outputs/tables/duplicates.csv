@@ -1,0 +1,7 @@
+dataset,key,rows,duplicate_rows,fully_identical_rows
+D1 EV population (all WA file),DOL Vehicle ID,304258,0,0.0
+D1 EV population (King County),DOL Vehicle ID,145585,0,0.0
+D2 stations (WA),ID,3259,0,0.0
+D2 stations (WA),same coordinates (5 d.p.) — not an error: several records per site,3259,76,
+D5 OSM POIs (King),osm_type + osm_id,26882,0,
+Tract feature table,GEOID,495,0,0.0

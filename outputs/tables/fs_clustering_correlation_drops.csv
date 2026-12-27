@@ -1,0 +1,6 @@
+dropped,kept_partner,abs_r,mean_abs_r_dropped,mean_abs_r_kept,reason
+ev_count,bev_count,0.994,0.324,0.321,|r| = 0.994 > 0.9; higher mean |r| with remaining features
+housing_density,pop_density,0.974,0.421,0.401,|r| = 0.974 > 0.9; higher mean |r| with remaining features
+renter_share,multiunit_share,0.952,0.517,0.507,|r| = 0.952 > 0.9; higher mean |r| with remaining features
+n_stations,l2_ports,0.948,0.343,0.326,|r| = 0.948 > 0.9; higher mean |r| with remaining features
+bev_count,ev_per_1000_pop,0.917,0.291,0.279,|r| = 0.917 > 0.9; higher mean |r| with remaining features

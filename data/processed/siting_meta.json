@@ -1,0 +1,15 @@
+{
+  "tracts_total": 494,
+  "tracts_high_demand_low_supply": 204,
+  "tracts_model_flagged": 53,
+  "tracts_candidate_union": 240,
+  "tracts_candidate_intersection": 17,
+  "parking_in_candidate_tracts": 4162,
+  "excluded_access": 448,
+  "excluded_type": 190,
+  "excluded_area": 2026,
+  "candidate_sites": 1498,
+  "tracts_with_candidates": 216,
+  "sites_selected": 5,
+  "min_pairwise_spacing_km": 7.284
+}

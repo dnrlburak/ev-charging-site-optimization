@@ -1,0 +1,8 @@
+{
+  "best_model": "Random Forest",
+  "best_feature_set": "selected",
+  "selection_metric": "balanced_accuracy",
+  "best_score": 0.755,
+  "gap_probability": 0.5,
+  "n_flagged": 53
+}

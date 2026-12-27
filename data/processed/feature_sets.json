@@ -1,0 +1,85 @@
+{
+  "clustering_all": [
+    "ev_count",
+    "bev_count",
+    "phev_count",
+    "ev_density",
+    "ev_per_1000_pop",
+    "pop_density",
+    "housing_density",
+    "multiunit_share",
+    "renter_share",
+    "median_income",
+    "poi_parking_density",
+    "poi_retail_density",
+    "poi_office_density",
+    "has_university",
+    "n_stations",
+    "l2_ports",
+    "dcfc_ports",
+    "ports_per_100ev",
+    "dist_nearest_charger_km",
+    "dist_nearest_dcfc_km"
+  ],
+  "clustering_selected": [
+    "phev_count",
+    "ev_density",
+    "ev_per_1000_pop",
+    "pop_density",
+    "multiunit_share",
+    "median_income",
+    "poi_parking_density",
+    "poi_retail_density",
+    "poi_office_density",
+    "has_university",
+    "l2_ports",
+    "dcfc_ports",
+    "ports_per_100ev",
+    "dist_nearest_charger_km",
+    "dist_nearest_dcfc_km"
+  ],
+  "classification_all": [
+    "ev_count",
+    "bev_count",
+    "phev_count",
+    "ev_density",
+    "ev_per_1000_pop",
+    "pop_density",
+    "housing_density",
+    "multiunit_share",
+    "renter_share",
+    "median_income",
+    "poi_parking_density",
+    "poi_retail_density",
+    "poi_office_density",
+    "has_university"
+  ],
+  "classification_selected": [
+    "renter_share",
+    "multiunit_share",
+    "poi_parking_density",
+    "poi_office_density",
+    "pop_density"
+  ],
+  "classification_selection": {
+    "winner": "rfe_rf",
+    "metric": "balanced_accuracy",
+    "rule": "one_se",
+    "mutual_info": {
+      "k": 6,
+      "score": 0.7443
+    },
+    "rfe_rf": {
+      "k": 5,
+      "score": 0.7459
+    }
+  },
+  "clustering_variance_removed": [],
+  "clustering_correlation_removed": [
+    "ev_count",
+    "housing_density",
+    "renter_share",
+    "n_stations",
+    "bev_count"
+  ]
+}

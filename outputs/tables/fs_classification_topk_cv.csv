@@ -1,0 +1,29 @@
+method,k,features,balanced_accuracy_mean,balanced_accuracy_std,balanced_accuracy_se
+mutual_info,1,multiunit_share,0.6473,0.0416,0.0132
+mutual_info,2,"multiunit_share, poi_parking_density",0.6905,0.0668,0.0211
+mutual_info,3,"multiunit_share, poi_parking_density, renter_share",0.6978,0.068,0.0215
+mutual_info,4,"multiunit_share, poi_parking_density, renter_share, poi_retail_density",0.7065,0.042,0.0133
+mutual_info,5,"multiunit_share, poi_parking_density, renter_share, poi_retail_density, poi_office_density",0.6988,0.059,0.0187
+mutual_info,6,"multiunit_share, poi_parking_density, renter_share, poi_retail_density, poi_office_density, pop_density",0.7443,0.0524,0.0166
+mutual_info,7,"multiunit_share, poi_parking_density, renter_share, poi_retail_density, poi_office_density, pop_density, housing_density",0.7434,0.0528,0.0167
+mutual_info,8,"multiunit_share, poi_parking_density, renter_share, poi_retail_density, poi_office_density, pop_density, housing_density, has_university",0.742,0.0493,0.0156
+mutual_info,9,"multiunit_share, poi_parking_density, renter_share, poi_retail_density, poi_office_density, pop_density, housing_density, has_university, ev_per_1000_pop",0.7501,0.0589,0.0186
+mutual_info,10,"multiunit_share, poi_parking_density, renter_share, poi_retail_density, poi_office_density, pop_density, housing_density, has_university, ev_per_1000_pop, median_income",0.7459,0.0541,0.0171
+mutual_info,11,"multiunit_share, poi_parking_density, renter_share, poi_retail_density, poi_office_density, pop_density, housing_density, has_university, ev_per_1000_pop, median_income, bev_count",0.7319,0.0457,0.0144
+mutual_info,12,"multiunit_share, poi_parking_density, renter_share, poi_retail_density, poi_office_density, pop_density, housing_density, has_university, ev_per_1000_pop, median_income, bev_count, phev_count",0.7489,0.046,0.0146
+mutual_info,13,"multiunit_share, poi_parking_density, renter_share, poi_retail_density, poi_office_density, pop_density, housing_density, has_university, ev_per_1000_pop, median_income, bev_count, phev_count, ev_count",0.735,0.0442,0.014
+mutual_info,14,"multiunit_share, poi_parking_density, renter_share, poi_retail_density, poi_office_density, pop_density, housing_density, has_university, ev_per_1000_pop, median_income, bev_count, phev_count, ev_count, ev_density",0.7314,0.0439,0.0139
+rfe_rf,1,renter_share,0.6048,0.0679,0.0215
+rfe_rf,2,"renter_share, multiunit_share",0.6464,0.0756,0.0239
+rfe_rf,3,"renter_share, multiunit_share, poi_parking_density",0.6984,0.0692,0.0219
+rfe_rf,4,"renter_share, multiunit_share, poi_parking_density, poi_office_density",0.7074,0.058,0.0183
+rfe_rf,5,"renter_share, multiunit_share, poi_parking_density, poi_office_density, pop_density",0.7459,0.058,0.0183
+rfe_rf,6,"renter_share, multiunit_share, poi_parking_density, poi_office_density, pop_density, poi_retail_density",0.7502,0.052,0.0164
+rfe_rf,7,"renter_share, multiunit_share, poi_parking_density, poi_office_density, pop_density, poi_retail_density, housing_density",0.7426,0.0575,0.0182
+rfe_rf,8,"renter_share, multiunit_share, poi_parking_density, poi_office_density, pop_density, poi_retail_density, housing_density, bev_count",0.7402,0.0471,0.0149
+rfe_rf,9,"renter_share, multiunit_share, poi_parking_density, poi_office_density, pop_density, poi_retail_density, housing_density, bev_count, ev_density",0.7452,0.0461,0.0146
+rfe_rf,10,"renter_share, multiunit_share, poi_parking_density, poi_office_density, pop_density, poi_retail_density, housing_density, bev_count, ev_density, ev_count",0.7438,0.0564,0.0178
+rfe_rf,11,"renter_share, multiunit_share, poi_parking_density, poi_office_density, pop_density, poi_retail_density, housing_density, bev_count, ev_density, ev_count, median_income",0.7302,0.0476,0.0151
+rfe_rf,12,"renter_share, multiunit_share, poi_parking_density, poi_office_density, pop_density, poi_retail_density, housing_density, bev_count, ev_density, ev_count, median_income, ev_per_1000_pop",0.7408,0.0492,0.0155
+rfe_rf,13,"renter_share, multiunit_share, poi_parking_density, poi_office_density, pop_density, poi_retail_density, housing_density, bev_count, ev_density, ev_count, median_income, ev_per_1000_pop, phev_count",0.7308,0.0502,0.0159
+rfe_rf,14,"renter_share, multiunit_share, poi_parking_density, poi_office_density, pop_density, poi_retail_density, housing_density, bev_count, ev_density, ev_count, median_income, ev_per_1000_pop, phev_count, has_university",0.7249,0.0416,0.0131

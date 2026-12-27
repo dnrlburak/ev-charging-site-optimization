@@ -1,0 +1,6 @@
+rank,ev_weighted_mean_km_before,ev_weighted_mean_km_after,reduction_km,tracts_now_nearest,osm_type,osm_id,name,access,parking,area_m2,GEOID,lat,lon,tract_profile,tract_candidate_source,tract_demand_gap_score,tract_gap_rank,tract_ev_count,tract_dist_nearest_charger_km_before,tract_name,nearby_named_poi,nearby_named_poi_km
+1,1.51916,1.50208,0.01708,6,way,57883630,,customers,surface,3946.32347,53033000900,47.6961,-122.27406,high demand / low supply,cluster,0.0968,151,241,2.06163,Census Tract 9,,
+2,1.50208,1.48692,0.01515,2,way,150811279,,,,3919.61421,53033032327,47.72766,-122.02938,high demand / low supply,cluster,0.04809,404,475,1.51814,Census Tract 323.27,,
+3,1.48692,1.47267,0.01425,2,way,33191598,,,,3776.49128,53033032320,47.75856,-122.11528,high demand / low supply,cluster,0.07055,287,469,2.00949,Census Tract 323.20,,
+4,1.47267,1.45903,0.01364,5,way,1326414172,,yes,surface,3321.15626,53033032011,47.37901,-122.03921,high demand / low supply,cluster,0.09347,165,322,1.31719,Census Tract 320.11,Concessions,0.175
+5,1.45903,1.44554,0.01349,3,way,111733419,,customers,surface,9812.14523,53033024602,47.54128,-122.22523,high demand / low supply,cluster,0.11398,75,575,2.78989,Census Tract 246.02,QFC,0.067

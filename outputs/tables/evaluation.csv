@@ -1,0 +1,10 @@
+metric,before,after,change,change_pct,not_worse
+ev_weighted_mean_distance_km,1.5192,1.4455,-0.0736,-4.846,True
+mean_tract_distance_km,1.4299,1.3838,-0.0461,-3.2251,True
+max_tract_distance_km,24.2612,24.2612,0.0,0.0,True
+ev_within_1mi_pct,66.6552,69.2777,2.6225,3.9345,True
+ev_within_1mi_count,97040.0,100858.0,3818.0,3.9345,True
+tracts_within_1mi,348.0,356.0,8.0,2.2989,True
+ev_within_2mi_pct,91.6125,93.0687,1.4562,1.5895,True
+ev_within_2mi_count,133374.0,135494.0,2120.0,1.5895,True
+tracts_within_2mi,461.0,466.0,5.0,1.0846,True

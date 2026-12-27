@@ -1,0 +1,141 @@
+# Project configuration — values follow Docs/proje_plani_final.md (section 1).
+
+project:
+  random_state: 42
+
+study_area:
+  state_fips: "53"          # Washington
+  county_fips: "033"        # King County
+  geoid_prefix: "53033"     # 2020 Census Tract GEOID prefix
+  county_name: "King"
+
+crs:
+  storage: "EPSG:4326"      # what we write to disk
+  measure: "EPSG:32610"     # UTM zone 10N, for areas and representative points
+
+distance:
+  method: "haversine"       # sklearn BallTree, from tract representative points
+  earth_radius_km: 6371.0088
+  coverage_thresholds_km:   # 1 mile and 2 miles
+    one_mile: 1.609
+    two_mile: 3.219
+
+preprocessing:
+  min_population: 100       # tracts below this are reported and dropped (water / non-residential)
+  iqr_k: 1.5                # IQR outlier rule: outside [Q1 - k*IQR, Q3 + k*IQR]
+  z_threshold: 3.0          # z-score outlier rule: |z| > 3
+  log1p_min_skew: 1.0       # non-negative features with skewness above this get log1p
+
+feature_selection:
+  variance_threshold: 0.01  # on min-max scaled features (clustering)
+  corr_threshold: 0.9       # |r| above this -> drop one feature of the pair (clustering)
+  topk_metric: "balanced_accuracy"   # CV score used to pick top-k (classification)
+  topk_rule: "one_se"       # smallest k within one standard error of the best mean
+  rf_trees: 200             # RandomForest used for RFE and top-k CV
+
+clustering:
+  k_min: 2
+  k_max: 10
+  bootstrap_runs: 20        # ARI stability
+  final_k: 4                # common k for K-Means and Ward (team decision 2026-12-10:
+                            # silhouette peak for k>=3, lowest Davies-Bouldin, elbow region)
+  kmeans_n_init: 20
+  dbscan_min_samples: [5, 10, "2d"]   # "2d" = 2 x number of features
+  dbscan_eps_quantiles: [0.50, 0.98]  # eps grid spans these quantiles of the k-distance
+  dbscan_eps_steps: 15
+  dbscan_max_noise: 0.20    # DBSCAN choice: >=2 clusters, noise <= 20%, best silhouette
+  # profile composites (z-scores of tract_scaled) used to name clusters
+  demand_profile: [ev_count, ev_density, ev_per_1000_pop]
+  supply_profile_pos: [l2_ports, dcfc_ports, ports_per_100ev]
+  supply_profile_neg: [dist_nearest_charger_km, dist_nearest_dcfc_km]
+
+classification:
+  target: "has_public_charger"
+  cv_folds: 10              # stratified, outer loop (reported scores)
+  inner_folds: 5            # stratified, GridSearchCV inside each outer fold (nested CV)
+  selection_metric: "balanced_accuracy"
+  gap_probability: 0.5      # out-of-fold P(has charger) >= this but no station -> model-flagged gap
+  grids:                    # team decision 2026-12-10: small grids + nested CV
+    decision_tree:
+      max_depth: [3, 5, 7, null]
+      min_samples_leaf: [1, 5, 10]
+    random_forest:
+      max_depth: [null, 8]
+      min_samples_leaf: [1, 3, 5]
+    knn:
+      n_neighbors: [5, 9, 15, 21, 31]
+      weights: ["uniform", "distance"]
+    naive_bayes:
+      var_smoothing: [1.0e-9]   # GaussianNB: no tuning
+  rf_trees: 300
+
+siting:
+  n_sites: 5
+  min_site_spacing_km: 2.0
+  # candidate parking lots (team decision 2026-12-10)
+  min_lot_area_m2: 1000     # ~40 spaces; point-mapped lots (no area) are excluded
+  exclude_access: [private, "no", permit, employees, residents]
+  exclude_parking_types: [street_side, lane, on_kerb, carports, sheds]
+  # demand-gap score = demand x norm(dist_nearest_charger_km); all terms min-max
+  # normalized on tract_transformed values (log1p where applied)
+  demand_components: [ev_density, multiunit_share, poi]   # poi = mean of the 3 POI densities
+  poi_components: [poi_parking_density, poi_retail_density, poi_office_density]
+
+paths:
+  raw: "data/raw"
+  interim: "data/interim"
+  processed: "data/processed"
+  figures: "outputs/figures"
+  tables: "outputs/tables"
+  orange: "orange"
+  report: "report"
+
+sources:
+  ev_population:            # D1
+    url: "https://data.wa.gov/api/views/f6w7-q2d2/rows.csv?accessType=DOWNLOAD"
+    file: "wa_ev_population.csv"
+  stations:                 # D2 (NREL/AFDC); api_key comes from .env NREL_API_KEY, else DEMO_KEY
+    # developer.nrel.gov no longer resolves (checked 2026-12-10); NREL is now the
+    # National Laboratory of the Rockies and the same API is served from developer.nlr.gov.
+    url: "https://developer.nlr.gov/api/alt-fuel-stations/v1.csv"
+    params:
+      fuel_type: "ELEC"
+      state: "WA"
+      status: "E"
+      access: "public"
+    file: "afdc_stations_wa.csv"
+  tracts:                   # D3
+    url: "https://www2.census.gov/geo/tiger/TIGER2020/TRACT/tl_2020_53_tract.zip"
+    file: "tl_2020_53_tract.zip"
+  acs:                      # D4 — ACS 5-year 2023 (2020 tract geometry)
+    url: "https://api.census.gov/data/2023/acs/acs5"
+    file: "acs5_2023_king_tracts.csv"
+    variables:
+      - B01003_001E         # total population
+      - B25001_001E         # housing units
+      - B25024_001E         # units in structure: total
+      - B25024_002E         # 1, detached
+      - B25024_003E         # 1, attached
+      - B25024_004E         # 2
+      - B25024_005E         # 3 or 4
+      - B25024_006E         # 5 to 9
+      - B25024_007E         # 10 to 19
+      - B25024_008E         # 20 to 49
+      - B25024_009E         # 50 or more
+      - B25024_010E         # mobile home
+      - B25024_011E         # boat, RV, van, etc.
+      - B25003_001E         # tenure: total occupied
+      - B25003_003E         # renter occupied
+      - B19013_001E         # median household income
+  osm_poi:                  # D5 — OpenStreetMap POIs
+    # overpass-api.de refused this IP (permanent ban, 2026-12-10), so the POIs are read
+    # from Geofabrik's Washington extract with GDAL's OSM driver instead of osmnx/Overpass.
+    url: "https://download.geofabrik.de/north-america/us/washington-latest.osm.pbf"
+    file: "washington-latest.osm.pbf"
+    extract_file: "osm_poi_king.parquet"    # written to data/interim
+    tags:
+      amenity: ["parking", "university", "college"]
+      shop: true
+      office: true
+
+inventory_table: "outputs/tables/data_inventory.csv"

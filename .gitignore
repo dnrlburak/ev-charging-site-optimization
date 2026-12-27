@@ -1,0 +1,26 @@
+# Environment
+.venv/
+.env
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Data that is downloaded or regenerated (plan section 1: raw + interim stay out of git)
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+
+# osmnx HTTP cache
+cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Word lock files
+~$*.docx

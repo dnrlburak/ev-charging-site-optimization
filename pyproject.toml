@@ -1,0 +1,45 @@
+[project]
+name = "evcs"
+version = "0.1.0"
+description = "Data-driven EV charging station siting for King County, WA (COM4569 Data Mining term project)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "contextily>=1.7.1",
+    "geopandas>=1.2.1",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "osmnx>=2.2.0",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "pyogrio>=0.13.0",
+    "python-docx>=1.2.0",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+    "requests>=2.34.2",
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
+    "seaborn>=0.13.2",
+    "shapely>=2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evcs"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+    "ruff>=0.17.6",
+]

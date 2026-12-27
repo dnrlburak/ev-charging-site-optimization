@@ -1,0 +1,14 @@
+item,value
+tracts_total,494.0
+tracts_high_demand_low_supply,204.0
+tracts_model_flagged,53.0
+tracts_candidate_union,240.0
+tracts_candidate_intersection,17.0
+parking_in_candidate_tracts,4162.0
+excluded_access,448.0
+excluded_type,190.0
+excluded_area,2026.0
+candidate_sites,1498.0
+tracts_with_candidates,216.0
+sites_selected,5.0
+min_pairwise_spacing_km,7.284

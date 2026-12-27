@@ -1,0 +1,7 @@
+algorithm,feature_set,n_features,params,n_clusters,noise_pct,silhouette,davies_bouldin,calinski_harabasz,ari_mean,ari_std,cluster_sizes
+kmeans,all,20,k=4,4,0.0,0.2006,1.4128,134.9041,0.6524,0.2205,204/141/111/38
+ward,all,20,k=4,4,0.0,0.1346,1.6416,110.9612,0.356,0.1709,194/173/75/52
+dbscan,all,20,"eps=3.5548, min_samples=5",2,4.45,0.2485,1.6208,39.159,0.9556,0.0311,440/32
+kmeans,selected,15,k=4,4,0.0,0.1916,1.4642,133.122,0.6406,0.1829,200/142/114/38
+ward,selected,15,k=4,4,0.0,0.1491,1.8567,110.4967,0.4054,0.0671,184/172/70/68
+dbscan,selected,15,"eps=3.6437, min_samples=5",2,1.62,0.2901,1.5106,54.4178,0.9848,0.0167,449/37

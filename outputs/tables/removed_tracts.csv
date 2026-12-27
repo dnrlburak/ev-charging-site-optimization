@@ -1,0 +1,2 @@
+GEOID,tract_name,population,aland_km2,ev_count,reason
+53033990100,Census Tract 9901,0,0.0,0,population < 100; land area 0 (water-only tract)

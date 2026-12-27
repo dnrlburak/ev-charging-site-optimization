@@ -1,0 +1,186 @@
+{
+ "ev_total": 145585,
+ "n_tracts": 494,
+ "population": 2262713,
+ "n_stations": 1523,
+ "n_poi": 26882,
+ "skew": [
+  {
+   "name": "Ports per 100 EVs",
+   "before": 17.86,
+   "after": 1.74
+  },
+  {
+   "name": "Level-2 ports",
+   "before": 9.01,
+   "after": 1.55
+  },
+  {
+   "name": "EV density",
+   "before": 4.66,
+   "after": -1.02
+  },
+  {
+   "name": "Population density",
+   "before": 4.43,
+   "after": -1.29
+  },
+  {
+   "name": "Parking density",
+   "before": 2.73,
+   "after": 0.28
+  },
+  {
+   "name": "EV count",
+   "before": 1.51,
+   "after": -0.95
+  }
+ ],
+ "mi": [
+  {
+   "name": "EV count",
+   "value": 0.0,
+   "selected": false
+  },
+  {
+   "name": "EV density",
+   "value": 0.0,
+   "selected": false
+  },
+  {
+   "name": "Plug-in hybrids",
+   "value": 0.0,
+   "selected": false
+  },
+  {
+   "name": "Battery EVs",
+   "value": 0.011,
+   "selected": false
+  },
+  {
+   "name": "Median income",
+   "value": 0.011,
+   "selected": false
+  },
+  {
+   "name": "EVs per 1,000 people",
+   "value": 0.022,
+   "selected": false
+  },
+  {
+   "name": "University",
+   "value": 0.032,
+   "selected": false
+  },
+  {
+   "name": "Housing density",
+   "value": 0.065,
+   "selected": false
+  },
+  {
+   "name": "Population density",
+   "value": 0.07,
+   "selected": true
+  },
+  {
+   "name": "Office density",
+   "value": 0.086,
+   "selected": true
+  },
+  {
+   "name": "Shop density",
+   "value": 0.096,
+   "selected": false
+  },
+  {
+   "name": "Renter share",
+   "value": 0.12,
+   "selected": true
+  },
+  {
+   "name": "Parking density",
+   "value": 0.121,
+   "selected": true
+  },
+  {
+   "name": "Apartment share",
+   "value": 0.147,
+   "selected": true
+  }
+ ],
+ "n_clu_all": 20,
+ "n_clu_sel": 15,
+ "n_cls_all": 14,
+ "n_cls_sel": 5,
+ "km_silhouette": 0.2,
+ "km_ari": 0.65,
+ "hdls_tracts": 204,
+ "hdls_ev_share": 58,
+ "models": [
+  "Decision Tree",
+  "Random Forest",
+  "kNN",
+  "Naive Bayes"
+ ],
+ "acc_all": [
+  0.698,
+  0.745,
+  0.755,
+  0.725
+ ],
+ "acc_sel": [
+  0.749,
+  0.761,
+  0.723,
+  0.723
+ ],
+ "best_acc": 0.761,
+ "n_flagged": 53,
+ "cand_tracts": 240,
+ "cand_lots": 1498,
+ "sites": [
+  {
+   "rank": 1,
+   "tract": "9",
+   "area": 3946,
+   "access": "customers"
+  },
+  {
+   "rank": 2,
+   "tract": "323.27",
+   "area": 3920,
+   "access": ""
+  },
+  {
+   "rank": 3,
+   "tract": "323.20",
+   "area": 3776,
+   "access": ""
+  },
+  {
+   "rank": 4,
+   "tract": "320.11",
+   "area": 3321,
+   "access": "yes"
+  },
+  {
+   "rank": 5,
+   "tract": "246.02",
+   "area": 9812,
+   "access": "customers"
+  }
+ ],
+ "dist_before": 1.52,
+ "dist_after": 1.45,
+ "mi1_before": 66.7,
+ "mi1_after": 69.3,
+ "mi1_gain": 3818,
+ "steps_mi1": [
+  66.66,
+  67.41,
+  67.41,
+  67.73,
+  68.38,
+  69.28
+ ]
+}

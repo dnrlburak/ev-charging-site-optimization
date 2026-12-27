@@ -1,0 +1,15 @@
+feature,mutual_info,mi_rank,rfe_rank
+multiunit_share,0.1468,1,2
+poi_parking_density,0.1206,2,3
+renter_share,0.1196,3,1
+poi_retail_density,0.0964,4,6
+poi_office_density,0.0865,5,4
+pop_density,0.0695,6,5
+housing_density,0.0649,7,7
+has_university,0.0322,8,14
+ev_per_1000_pop,0.022,9,12
+median_income,0.0114,10,11
+bev_count,0.0111,11,8
+phev_count,0.0,12,13
+ev_count,0.0,13,10
+ev_density,0.0,14,9
